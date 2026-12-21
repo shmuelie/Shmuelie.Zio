@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Zio.Windows\Shmuelie.Zio.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

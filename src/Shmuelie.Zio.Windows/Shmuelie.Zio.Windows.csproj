@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Windows-specific implementations of IFileSystem for Zio.</Description>
+    <PackageTags>$(PackageTags);windows;win32;resources</PackageTags>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+    <ProjectReference Include="..\Shmuelie.Zio.FileSystems\Shmuelie.Zio.FileSystems.csproj" />
+  </ItemGroup>
+
+</Project>

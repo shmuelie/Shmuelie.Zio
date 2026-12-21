@@ -4,4 +4,8 @@
     <Description>Additional implementations of IFileSystem for Zio.</Description>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Zio.Windows" />
+  </ItemGroup>
+
 </Project>
