@@ -12,6 +12,7 @@ namespace Shmuelie.Zio.Glob;
 public sealed class DirectoryInfo : DirectoryInfoBase
 {
     private readonly DirectoryEntry directoryEntry;
+    private readonly bool isParentPath;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="DirectoryInfo"/> class.
@@ -19,12 +20,20 @@ public sealed class DirectoryInfo : DirectoryInfoBase
     /// <param name="directoryEntry">Backing <see cref="DirectoryEntry"/>.</param>
     /// <exception cref="ArgumentNullException"><paramref name="directoryEntry"/> is <see langword="null"/>.</exception>
     public DirectoryInfo(DirectoryEntry directoryEntry)
+        : this(directoryEntry, isParentPath: false)
     {
-        this.directoryEntry = directoryEntry ?? throw new ArgumentNullException(nameof(directoryEntry));
+    }
+
+    private DirectoryInfo(DirectoryEntry directoryEntry, bool isParentPath)
+    {
+        ArgumentNullException.ThrowIfNull(directoryEntry);
+
+        this.directoryEntry = directoryEntry;
+        this.isParentPath = isParentPath;
     }
 
     /// <inheritdoc />
-    public override string Name => directoryEntry.Name;
+    public override string Name => isParentPath ? ".." : directoryEntry.Name;
 
     /// <inheritdoc />
     public override string FullName => directoryEntry.FullName;
@@ -33,13 +42,50 @@ public sealed class DirectoryInfo : DirectoryInfoBase
     public override DirectoryInfoBase? ParentDirectory => directoryEntry.Parent is { } parent ? new DirectoryInfo(parent) : null;
 
     /// <inheritdoc />
-    public override IEnumerable<FileSystemInfoBase> EnumerateFileSystemInfos() => directoryEntry.EnumerateEntries().Select(ConvertToZio);
+    public override IEnumerable<FileSystemInfoBase> EnumerateFileSystemInfos()
+    {
+        if (!directoryEntry.Exists)
+        {
+            yield break;
+        }
+
+        IEnumerable<FileSystemEntry> entries;
+        try
+        {
+            entries = directoryEntry.EnumerateEntries();
+        }
+        catch (DirectoryNotFoundException)
+        {
+            yield break;
+        }
+
+        foreach (FileSystemEntry entry in entries)
+        {
+            yield return ConvertToZio(entry);
+        }
+    }
 
     /// <inheritdoc />
-    public override DirectoryInfoBase GetDirectory(string path) => new DirectoryInfo(new DirectoryEntry(directoryEntry.FileSystem, directoryEntry.Path / path));
+    public override DirectoryInfoBase? GetDirectory(string path)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+
+        if (string.Equals(path, "..", StringComparison.Ordinal))
+        {
+            return directoryEntry.Parent is { } parent
+                ? new DirectoryInfo(parent, isParentPath: true)
+                : null;
+        }
+
+        return new DirectoryInfo(new DirectoryEntry(directoryEntry.FileSystem, directoryEntry.Path / path), isParentPath: false);
+    }
 
     /// <inheritdoc />
-    public override FileInfoBase GetFile(string path) => new FileInfo(new FileEntry(directoryEntry.FileSystem, directoryEntry.Path / path));
+    public override FileInfoBase GetFile(string path)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        return new FileInfo(new FileEntry(directoryEntry.FileSystem, directoryEntry.Path / path));
+    }
 
     private static FileSystemInfoBase ConvertToZio(FileSystemEntry fileSystemEntry)
     {
