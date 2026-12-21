@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "Shmuelie.Zio.FileSystems/Shmuelie.Zio.FileSystems.csproj",
+            "Shmuelie.Zio.Glob/Shmuelie.Zio.Glob.csproj",
+            "Shmuelie.Zio.Windows/Shmuelie.Zio.Windows.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "properties": {
+        "Configuration": "Release",
+        "EnablePublicApiTracking": "false"
+      },
+      "namespaceLayout": "nested",
+      "memberLayout": "samePage",
+      "categoryLayout": "flattened",
+      "allowCompilationErrors": false
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/**.yml",
+          "api/index.md"
+        ]
+      },
+      {
+        "files": [
+          "articles/**.md",
+          "articles/**/toc.yml",
+          "toc.yml",
+          "index.md"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "CHANGELOG.md"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "src": "../assets",
+        "files": [
+          "logo.svg",
+          "favicon.svg"
+        ],
+        "dest": "images"
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
+    "globalMetadata": {
+      "_appName": "Shmuelie.Zio",
+      "_appTitle": "Shmuelie.Zio",
+      "_description": "Trim-safe, NativeAOT-compatible .NET 10 extensions, custom IFileSystem implementations, and FileSystemGlobbing integration for Zio.",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/favicon.svg",
+      "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/Shmuelie.Zio\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+      "_enableSearch": true,
+      "_enableNewTab": true,
+      "_disableContribution": false,
+      "_gitContribute": {
+        "repo": "https://github.com/shmuelie/Shmuelie.Zio",
+        "branch": "main"
+      },
+      "_gitUrlPattern": "github"
+    }
+  }
+}
