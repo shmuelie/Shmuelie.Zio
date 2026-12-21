@@ -3,6 +3,10 @@
 
   <PropertyGroup>
     <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <HasShippedBaseline>false</HasShippedBaseline>
+    <EnablePublicApiTracking>true</EnablePublicApiTracking>
     <PackageId>$(MSBuildProjectName)</PackageId>
     <Authors>Shmueli Englard</Authors>
     <Company>$(Authors)</Company>
@@ -13,9 +17,9 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReadmeFile Condition="Exists('$(MSBuildProjectDirectory)\README.md')">README.md</PackageReadmeFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>https://github.com/shmuelie/Shmuelie.Zio/releases/tag/v$(Version)</PackageReleaseNotes>
-    <PackageTags>zio;filesystem</PackageTags>
+    <PackageTags>zio;filesystem;aot</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <DebugType>portable</DebugType>
     <IncludeSymbols>true</IncludeSymbols>
@@ -29,7 +33,7 @@
       <_Parameter1>false</_Parameter1>
     </AssemblyAttribute>
     <PackageReference Include="Zio" />
-    <None Condition="Exists('$(MSBuildProjectDirectory)\README.md')" Include="$(MSBuildProjectDirectory)\README.md" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildProjectDirectory)\README.md" Pack="true" PackagePath="\" />
     <None Include="$(MSBuildThisFileDirectory)..\LICENSE" Pack="true" PackagePath="\" />
     <None Include="$(MSBuildThisFileDirectory)..\assets\packages\$(PackageId).png" Pack="true" PackagePath="\icon.png" />
   </ItemGroup>

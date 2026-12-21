@@ -1,4 +1,5 @@
 using Zio;
+using Zio.FileSystems;
 
 namespace Shmuelie.Zio.FileSystems.Tests;
 
@@ -67,5 +68,27 @@ public sealed class AssemblyFileSystemTests
         UPath path = fs.ConvertPathFromInternal("nested/dir/file.txt");
         Assert.Equal(new UPath("/nested/dir/file.txt"), path);
         Assert.Equal("nested/dir/file.txt", fs.ConvertPathToInternal(path));
+    }
+
+    [Fact]
+    public void AllReadOnlyMutationsThrowAndTimestampsReturnDefault()
+    {
+        using AssemblyFileSystem fs = new(typeof(AssemblyFileSystemTests).Assembly);
+        DateTime now = DateTime.UtcNow;
+
+        Assert.Throws<IOException>(() => fs.MoveDirectory("/nested", "/moved"));
+        Assert.Throws<IOException>(() => fs.DeleteDirectory("/nested", isRecursive: true));
+        Assert.Throws<IOException>(() => fs.CopyFile("/sample.txt", "/copy.txt", overwrite: true));
+        Assert.Throws<IOException>(() => fs.ReplaceFile("/sample.txt", "/nested/dir/file.txt", "/backup.txt", ignoreMetadataErrors: true));
+        Assert.Throws<IOException>(() => fs.MoveFile("/sample.txt", "/moved.txt"));
+        Assert.Throws<IOException>(() => fs.SetAttributes("/sample.txt", FileAttributes.Normal));
+        Assert.Throws<IOException>(() => fs.SetCreationTime("/sample.txt", now));
+        Assert.Throws<IOException>(() => fs.SetLastAccessTime("/sample.txt", now));
+        Assert.Throws<IOException>(() => fs.SetLastWriteTime("/sample.txt", now));
+        Assert.Throws<IOException>(() => fs.CreateSymbolicLink("/link.txt", "/sample.txt"));
+
+        Assert.Equal(FileSystem.DefaultFileTime, fs.GetCreationTime("/sample.txt"));
+        Assert.Equal(FileSystem.DefaultFileTime, fs.GetLastAccessTime("/sample.txt"));
+        Assert.Equal(FileSystem.DefaultFileTime, fs.GetLastWriteTime("/sample.txt"));
     }
 }

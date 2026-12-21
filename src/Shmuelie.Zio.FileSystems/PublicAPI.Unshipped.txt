@@ -1,0 +1,47 @@
+#nullable enable
+abstract Shmuelie.Zio.FileSystems.FlatFileSystem.Paths.get -> System.Collections.Generic.IEnumerable<Zio.UPath>!
+override sealed Shmuelie.Zio.FileSystems.FlatFileSystem.DirectoryExistsImpl(Zio.UPath path) -> bool
+override sealed Shmuelie.Zio.FileSystems.FlatFileSystem.EnumeratePathsImpl(Zio.UPath path, string! searchPattern, System.IO.SearchOption searchOption, Zio.SearchTarget searchTarget) -> System.Collections.Generic.IEnumerable<Zio.UPath>!
+override sealed Shmuelie.Zio.FileSystems.FlatFileSystem.FileExistsImpl(Zio.UPath path) -> bool
+override Shmuelie.Zio.FileSystems.AssemblyFileSystem.ConvertPathFromInternalImpl(string! innerPath) -> Zio.UPath
+override Shmuelie.Zio.FileSystems.AssemblyFileSystem.ConvertPathToInternalImpl(Zio.UPath path) -> string!
+override Shmuelie.Zio.FileSystems.AssemblyFileSystem.GetFileLengthImpl(Zio.UPath path) -> long
+override Shmuelie.Zio.FileSystems.AssemblyFileSystem.OpenFileImpl(Zio.UPath path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share) -> System.IO.Stream!
+override Shmuelie.Zio.FileSystems.AssemblyFileSystem.Paths.get -> System.Collections.Generic.IEnumerable<Zio.UPath>!
+override Shmuelie.Zio.FileSystems.FlatFileSystem.CreateSymbolicLinkImpl(Zio.UPath path, Zio.UPath pathToTarget) -> void
+override Shmuelie.Zio.FileSystems.FlatFileSystem.EnumerateItemsImpl(Zio.UPath path, System.IO.SearchOption searchOption, Zio.SearchPredicate? searchPredicate) -> System.Collections.Generic.IEnumerable<Zio.FileSystemItem>!
+override Shmuelie.Zio.FileSystems.FlatFileSystem.TryResolveLinkTargetImpl(Zio.UPath linkPath, out Zio.UPath resolvedPath) -> bool
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.CanWatchImpl(Zio.UPath path) -> bool
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.CopyFileImpl(Zio.UPath srcPath, Zio.UPath destPath, bool overwrite) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.CreateDirectoryImpl(Zio.UPath path) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.CreateSymbolicLinkImpl(Zio.UPath path, Zio.UPath pathToTarget) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.DeleteDirectoryImpl(Zio.UPath path, bool isRecursive) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.DeleteFileImpl(Zio.UPath path) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.GetAttributesImpl(Zio.UPath path) -> System.IO.FileAttributes
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.GetCreationTimeImpl(Zio.UPath path) -> System.DateTime
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.GetLastAccessTimeImpl(Zio.UPath path) -> System.DateTime
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.GetLastWriteTimeImpl(Zio.UPath path) -> System.DateTime
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.MoveDirectoryImpl(Zio.UPath srcPath, Zio.UPath destPath) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.MoveFileImpl(Zio.UPath srcPath, Zio.UPath destPath) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.ReplaceFileImpl(Zio.UPath srcPath, Zio.UPath destPath, Zio.UPath destBackupPath, bool ignoreMetadataErrors) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.SetAttributesImpl(Zio.UPath path, System.IO.FileAttributes attributes) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.SetCreationTimeImpl(Zio.UPath path, System.DateTime time) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.SetLastAccessTimeImpl(Zio.UPath path, System.DateTime time) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.SetLastWriteTimeImpl(Zio.UPath path, System.DateTime time) -> void
+override Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.WatchImpl(Zio.UPath path) -> Zio.IFileSystemWatcher!
+Shmuelie.Zio.FileSystems.AssemblyFileSystem
+Shmuelie.Zio.FileSystems.AssemblyFileSystem.AssemblyFileSystem(System.Reflection.Assembly! assembly) -> void
+Shmuelie.Zio.FileSystems.FileSystemExtensions
+Shmuelie.Zio.FileSystems.FlatFileSystem
+Shmuelie.Zio.FileSystems.FlatFileSystem.FlatFileSystem() -> void
+Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem
+Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.ReadOnlyFlatFileSystem() -> void
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.LoadAsync(this Zio.IFileSystem! this, System.IO.Compression.ZipArchive! zipArchive) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.LoadAsync(this Zio.IFileSystem! this, System.IO.Compression.ZipArchive! zipArchive, bool overwrite) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.LoadAsync(this Zio.IFileSystem! this, System.IO.Compression.ZipArchive! zipArchive, bool overwrite, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.LoadAsync(this Zio.IFileSystem! this, System.IO.Compression.ZipArchive! zipArchive, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.SaveAsync(this Zio.IFileSystem! this, Zio.IFileSystem! destSystem, Zio.UPath destPath) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.SaveAsync(this Zio.IFileSystem! this, Zio.IFileSystem! destSystem, Zio.UPath destPath, bool overwrite) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.SaveAsync(this Zio.IFileSystem! this, Zio.IFileSystem! destSystem, Zio.UPath destPath, bool overwrite, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.FileSystemExtensions.SaveAsync(this Zio.IFileSystem! this, Zio.IFileSystem! destSystem, Zio.UPath destPath, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Shmuelie.Zio.FileSystems.ReadOnlyFlatFileSystem.FileSystemIsReadOnly() -> System.IO.IOException!

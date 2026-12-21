@@ -103,4 +103,23 @@ public sealed class FileSystemExtensionsTests
 
         Assert.Equal("new", dest.ReadAllText("/file.txt"));
     }
+
+    [Fact]
+    public async Task SaveAsyncRespectsOverwriteAndCancellationAndLoadAsyncValidatesNullArgs()
+    {
+        using MemoryFileSystem source = new();
+        using MemoryFileSystem archiveFs = new();
+        source.WriteAllText("/item.txt", "data");
+
+        await source.SaveAsync(archiveFs, "/out.zip", TestContext.Current.CancellationToken);
+        await Assert.ThrowsAsync<IOException>(() => source.SaveAsync(archiveFs, "/out.zip", overwrite: false, TestContext.Current.CancellationToken));
+        await source.SaveAsync(archiveFs, "/out.zip", overwrite: true, TestContext.Current.CancellationToken);
+
+        using CancellationTokenSource cts = new();
+        await cts.CancelAsync();
+        await Assert.ThrowsAsync<OperationCanceledException>(() => source.SaveAsync(archiveFs, "/cancel.zip", overwrite: true, cts.Token));
+
+        await Assert.ThrowsAsync<ArgumentNullException>(() => ((IFileSystem)null!).LoadAsync(null!, TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => source.LoadAsync(null!, TestContext.Current.CancellationToken));
+    }
 }

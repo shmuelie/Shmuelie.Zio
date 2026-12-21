@@ -19,7 +19,25 @@ public static class FileSystemExtensions
     /// <param name="this">The file system to save.</param>
     /// <param name="destSystem">The destination file system.</param>
     /// <param name="destPath">The destination file path.</param>
-    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+    /// <returns>A task that represents the asynchronous save operation.</returns>
+    /// <exception cref="ArgumentNullException">
+    ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
+    ///     <para>--or--.</para>
+    ///     <para><paramref name="destSystem"/> is <see langword="null"/>.</para>
+    ///     <para>--or--.</para>
+    ///     <para><paramref name="destPath"/> is <see langword="null"/>.</para>
+    /// </exception>
+    /// <exception cref="ArgumentException"><paramref name="destPath"/> is empty or relative.</exception>
+    /// <seealso cref="LoadAsync(IFileSystem, ZipArchive)"/>
+    public static Task SaveAsync(this IFileSystem @this, IFileSystem destSystem, UPath destPath) => SaveAsync(@this, destSystem, destPath, false, CancellationToken.None);
+
+    /// <summary>
+    ///     Saves the specified file system to a zip archive in the destination file system.
+    /// </summary>
+    /// <param name="this">The file system to save.</param>
+    /// <param name="destSystem">The destination file system.</param>
+    /// <param name="destPath">The destination file path.</param>
+    /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
     /// <returns>A task that represents the asynchronous save operation.</returns>
     /// <exception cref="ArgumentNullException">
     ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
@@ -30,7 +48,7 @@ public static class FileSystemExtensions
     /// </exception>
     /// <exception cref="ArgumentException"><paramref name="destPath"/> is empty or relative.</exception>
     /// <seealso cref="LoadAsync(IFileSystem, ZipArchive, CancellationToken)"/>
-    public static Task SaveAsync(this IFileSystem @this, IFileSystem destSystem, UPath destPath, CancellationToken cancellationToken = default) => SaveAsync(@this, destSystem, destPath, false, cancellationToken);
+    public static Task SaveAsync(this IFileSystem @this, IFileSystem destSystem, UPath destPath, CancellationToken cancellationToken) => SaveAsync(@this, destSystem, destPath, false, cancellationToken);
 
     /// <summary>
     ///     Saves the specified file system to a zip archive in the destination file system.
@@ -39,7 +57,26 @@ public static class FileSystemExtensions
     /// <param name="destSystem">The destination file system.</param>
     /// <param name="destPath">The destination file path.</param>
     /// <param name="overwrite">If set to <see langword="true"/> the destination file will be overwritten.</param>
-    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+    /// <returns>A task that represents the asynchronous save operation.</returns>
+    /// <exception cref="ArgumentNullException">
+    ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
+    ///     <para>--or--.</para>
+    ///     <para><paramref name="destSystem"/> is <see langword="null"/>.</para>
+    ///     <para>--or--.</para>
+    ///     <para><paramref name="destPath"/> is <see langword="null"/>.</para>
+    /// </exception>
+    /// <exception cref="ArgumentException"><paramref name="destPath"/> is empty or relative.</exception>
+    /// <seealso cref="LoadAsync(IFileSystem, ZipArchive, bool)"/>
+    public static Task SaveAsync(this IFileSystem @this, IFileSystem destSystem, UPath destPath, bool overwrite) => SaveAsync(@this, destSystem, destPath, overwrite, CancellationToken.None);
+
+    /// <summary>
+    ///     Saves the specified file system to a zip archive in the destination file system.
+    /// </summary>
+    /// <param name="this">The file system to save.</param>
+    /// <param name="destSystem">The destination file system.</param>
+    /// <param name="destPath">The destination file path.</param>
+    /// <param name="overwrite">If set to <see langword="true"/> the destination file will be overwritten.</param>
+    /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
     /// <returns>A task that represents the asynchronous save operation.</returns>
     /// <exception cref="ArgumentNullException">
     ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
@@ -50,7 +87,7 @@ public static class FileSystemExtensions
     /// </exception>
     /// <exception cref="ArgumentException"><paramref name="destPath"/> is empty or relative.</exception>
     /// <seealso cref="LoadAsync(IFileSystem, ZipArchive, bool, CancellationToken)"/>
-    public static Task SaveAsync(this IFileSystem @this, IFileSystem destSystem, UPath destPath, bool overwrite, CancellationToken cancellationToken = default)
+    public static Task SaveAsync(this IFileSystem @this, IFileSystem destSystem, UPath destPath, bool overwrite, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(@this);
         ArgumentNullException.ThrowIfNull(destSystem);
@@ -101,7 +138,22 @@ public static class FileSystemExtensions
     /// </summary>
     /// <param name="this">The file system to load into.</param>
     /// <param name="zipArchive">The zip archive to load from.</param>
-    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+    /// <returns>A task that represents the asynchronous load operation.</returns>
+    /// <exception cref="ArgumentNullException">
+    ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
+    ///     <para>--or--.</para>
+    ///     <para><paramref name="zipArchive"/> is <see langword="null"/>.</para>
+    /// </exception>
+    /// <exception cref="InvalidDataException">An archive entry contains an invalid path traversal segment.</exception>
+    /// <seealso cref="SaveAsync(IFileSystem, IFileSystem, UPath)"/>
+    public static Task LoadAsync(this IFileSystem @this, ZipArchive zipArchive) => LoadAsync(@this, zipArchive, false, CancellationToken.None);
+
+    /// <summary>
+    ///     Loads the specified zip archive into the file system.
+    /// </summary>
+    /// <param name="this">The file system to load into.</param>
+    /// <param name="zipArchive">The zip archive to load from.</param>
+    /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
     /// <returns>A task that represents the asynchronous load operation.</returns>
     /// <exception cref="ArgumentNullException">
     ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
@@ -110,7 +162,7 @@ public static class FileSystemExtensions
     /// </exception>
     /// <exception cref="InvalidDataException">An archive entry contains an invalid path traversal segment.</exception>
     /// <seealso cref="SaveAsync(IFileSystem, IFileSystem, UPath, CancellationToken)"/>
-    public static Task LoadAsync(this IFileSystem @this, ZipArchive zipArchive, CancellationToken cancellationToken = default) => LoadAsync(@this, zipArchive, false, cancellationToken);
+    public static Task LoadAsync(this IFileSystem @this, ZipArchive zipArchive, CancellationToken cancellationToken) => LoadAsync(@this, zipArchive, false, cancellationToken);
 
     /// <summary>
     ///     Loads the specified zip archive into the file system.
@@ -118,7 +170,23 @@ public static class FileSystemExtensions
     /// <param name="this">The file system to load into.</param>
     /// <param name="zipArchive">The zip archive to load from.</param>
     /// <param name="overwrite">If set to <see langword="true"/> overwrite files in the file system.</param>
-    /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+    /// <returns>A task that represents the asynchronous load operation.</returns>
+    /// <exception cref="ArgumentNullException">
+    ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
+    ///     <para>--or--.</para>
+    ///     <para><paramref name="zipArchive"/> is <see langword="null"/>.</para>
+    /// </exception>
+    /// <exception cref="InvalidDataException">An archive entry contains an invalid path traversal segment.</exception>
+    /// <seealso cref="SaveAsync(IFileSystem, IFileSystem, UPath, bool)"/>
+    public static Task LoadAsync(this IFileSystem @this, ZipArchive zipArchive, bool overwrite) => LoadAsync(@this, zipArchive, overwrite, CancellationToken.None);
+
+    /// <summary>
+    ///     Loads the specified zip archive into the file system.
+    /// </summary>
+    /// <param name="this">The file system to load into.</param>
+    /// <param name="zipArchive">The zip archive to load from.</param>
+    /// <param name="overwrite">If set to <see langword="true"/> overwrite files in the file system.</param>
+    /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
     /// <returns>A task that represents the asynchronous load operation.</returns>
     /// <exception cref="ArgumentNullException">
     ///     <para><paramref name="this"/> is <see langword="null"/>.</para>
@@ -127,7 +195,7 @@ public static class FileSystemExtensions
     /// </exception>
     /// <exception cref="InvalidDataException">An archive entry contains an invalid path traversal segment.</exception>
     /// <seealso cref="SaveAsync(IFileSystem, IFileSystem, UPath, bool, CancellationToken)"/>
-    public static Task LoadAsync(this IFileSystem @this, ZipArchive zipArchive, bool overwrite, CancellationToken cancellationToken = default)
+    public static Task LoadAsync(this IFileSystem @this, ZipArchive zipArchive, bool overwrite, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(@this);
         ArgumentNullException.ThrowIfNull(zipArchive);
