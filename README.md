@@ -11,5 +11,5 @@ Support for using [Microsoft.Extensions.FileSystemGlobbing][FileSystemGlobbing] 
 Additional implementations of `IFileSystem` for [Zio][Zio].
 
 
-[FileSystemGlobbing]: https://www.nuget.org/packages/FileSystemGlobbing
+[FileSystemGlobbing]: https://www.nuget.org/packages/Microsoft.Extensions.FileSystemGlobbing
 [Zio]: https://www.nuget.org/packages/Zio
