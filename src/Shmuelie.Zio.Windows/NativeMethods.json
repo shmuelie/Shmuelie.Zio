@@ -1,0 +1,7 @@
+{
+  "$schema": "https://aka.ms/CsWin32.schema.json",
+  "emitSingleFile": false,
+  "allowMarshaling": false,
+  "public": false,
+  "wideCharOnly": true
+}

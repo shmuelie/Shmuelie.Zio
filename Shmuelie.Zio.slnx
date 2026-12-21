@@ -1,10 +1,15 @@
 <Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Shmuelie.Zio.Windows.Benchmark/Shmuelie.Zio.Windows.Benchmark.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Shmuelie.Zio.FileSystems/Shmuelie.Zio.FileSystems.csproj" />
     <Project Path="src/Shmuelie.Zio.Glob/Shmuelie.Zio.Glob.csproj" />
+    <Project Path="src/Shmuelie.Zio.Windows/Shmuelie.Zio.Windows.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Shmuelie.Zio.FileSystems.Tests/Shmuelie.Zio.FileSystems.Tests.csproj" />
     <Project Path="tests/Shmuelie.Zio.Glob.Tests/Shmuelie.Zio.Glob.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Zio.Windows.Tests/Shmuelie.Zio.Windows.Tests.csproj" />
   </Folder>
 </Solution>
