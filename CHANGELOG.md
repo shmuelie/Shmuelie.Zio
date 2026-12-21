@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `Shmuelie.Zio.FileSystems`:
+  - `FlatFileSystem` with full ancestor directory discovery, exact existence checks, and `EnumerateItemsImpl`.
+  - `ReadOnlyFlatFileSystem` base class for read-only flat file systems.
+  - `AssemblyFileSystem` exposing managed embedded assembly resources as absolute `UPath`s.
+  - `FileSystemExtensions.SaveAsync` and `LoadAsync` preserving empty directories and timestamps with zip-slip path validation.
+- `Shmuelie.Zio.Glob`:
+  - `DirectoryInfo` and `FileInfo` adapters for `Microsoft.Extensions.FileSystemGlobbing` supporting root `ParentDirectory`, non-existent directories, and `../` parent traversal.
+  - `MatcherExtensions` with `AddInclude`, `AddExclude`, `AddIncludePatterns`, `AddExcludePatterns`, `Execute`, and `GetResultsInFullPath`.
+- `Shmuelie.Zio.Windows`:
+  - `ResourceFileSystem` exposing unmanaged Win32 PE resources over `ReadOnlyFlatFileSystem` using trim-safe, NativeAOT-compatible CsWin32 interop.
+- Trim-safe, NativeAOT-compatible `.NET 10` libraries, Public API tracking (`PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt`), SDK package validation, automated package + NativeAOT consumer smoke tests, GitHub Actions CI/release/Docs workflows, and DocFX documentation site.
+
+### Removed
+
+- Retired `CompressedFileSystem` in favor of `Zio`'s built-in `ZipArchiveFileSystem`.
+
+[Unreleased]: https://github.com/shmuelie/Shmuelie.Zio

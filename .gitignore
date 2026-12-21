@@ -61,6 +61,11 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 
+# DocFX
+_site/
+docs/_site/
+docs/api/*.yml
+
 # StyleCop
 StyleCopReport.xml
 
