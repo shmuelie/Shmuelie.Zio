@@ -42,7 +42,20 @@ public abstract class FlatFileSystem : FileSystem
     protected sealed override bool FileExistsImpl(UPath path)
     {
         path.AssertAbsolute();
-        return SearchPaths(path.GetDirectory(), path.GetName(), SearchOption.TopDirectoryOnly, SearchTarget.File).Any();
+        if (path == UPath.Root)
+        {
+            return false;
+        }
+
+        foreach (UPath resourcePath in Paths)
+        {
+            if (string.Equals(resourcePath.FullName, path.FullName, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -55,7 +68,23 @@ public abstract class FlatFileSystem : FileSystem
     protected sealed override bool DirectoryExistsImpl(UPath path)
     {
         path.AssertAbsolute();
-        return path == UPath.Root || SearchPaths(path.GetDirectory(), path.GetName(), SearchOption.TopDirectoryOnly, SearchTarget.Directory).Any();
+        if (path == UPath.Root)
+        {
+            return true;
+        }
+
+        foreach (UPath resourcePath in Paths)
+        {
+            foreach (UPath directory in EnumerateAncestorDirectories(resourcePath))
+            {
+                if (string.Equals(directory.FullName, path.FullName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -71,17 +100,30 @@ public abstract class FlatFileSystem : FileSystem
     /// <exception cref="DirectoryNotFoundException"><paramref name="path"/> does not exist.</exception>
     protected sealed override IEnumerable<UPath> EnumeratePathsImpl(UPath path, string searchPattern, SearchOption searchOption, SearchTarget searchTarget)
     {
+        ArgumentNullException.ThrowIfNull(searchPattern);
+
+        SearchPattern search = SearchPattern.Parse(ref path, ref searchPattern);
         if (!DirectoryExists(path))
         {
             throw FileSystemExceptionHelper.NewDirectoryNotFoundException(path);
         }
 
-        if (searchPattern is null)
+        SortedSet<UPath> entries = new(UPath.DefaultComparerIgnoreCase);
+        foreach (FileSystemItem item in EnumerateItemsCore(
+            path,
+            searchOption,
+            (ref FileSystemItem candidate) =>
+            {
+                bool matchesTarget = candidate.IsDirectory
+                    ? (searchTarget is SearchTarget.Both or SearchTarget.Directory)
+                    : (searchTarget is SearchTarget.Both or SearchTarget.File);
+                return matchesTarget && search.Match(candidate.AbsolutePath);
+            }))
         {
-            throw new ArgumentNullException(nameof(searchPattern));
+            entries.Add(item.AbsolutePath);
         }
 
-        return SearchPaths(path, searchPattern, searchOption, searchTarget);
+        return entries;
     }
 
     /// <inheritdoc />
@@ -92,12 +134,18 @@ public abstract class FlatFileSystem : FileSystem
             throw FileSystemExceptionHelper.NewDirectoryNotFoundException(path);
         }
 
-        SortedSet<UPath> directories = new(UPath.DefaultComparerIgnoreCase);
+        return EnumerateItemsCore(path, searchOption, searchPredicate);
+    }
+
+    private IEnumerable<FileSystemItem> EnumerateItemsCore(UPath path, SearchOption searchOption, SearchPredicate? searchPredicate)
+    {
+        HashSet<string> seenFiles = new(StringComparer.OrdinalIgnoreCase);
+        HashSet<string> seenDirectories = new(StringComparer.OrdinalIgnoreCase);
         bool recursive = searchOption == SearchOption.AllDirectories;
 
         foreach (UPath resourceName in Paths)
         {
-            if (resourceName.IsInDirectory(path, recursive))
+            if (resourceName.IsInDirectory(path, recursive, StringComparison.OrdinalIgnoreCase) && seenFiles.Add(resourceName.FullName))
             {
                 FileSystemItem fileItem = new(this, resourceName, false);
                 if (searchPredicate is null || searchPredicate(ref fileItem))
@@ -106,37 +154,27 @@ public abstract class FlatFileSystem : FileSystem
                 }
             }
 
-            UPath resourceDirectory = resourceName.GetDirectory();
-            if (resourceDirectory.IsInDirectory(path, recursive) && directories.Add(resourceDirectory))
+            foreach (UPath directory in EnumerateAncestorDirectories(resourceName))
             {
-                FileSystemItem directoryItem = new(this, resourceDirectory, true);
-                if (searchPredicate is null || searchPredicate(ref directoryItem))
+                if (directory.IsInDirectory(path, recursive, StringComparison.OrdinalIgnoreCase) && seenDirectories.Add(directory.FullName))
                 {
-                    yield return directoryItem;
+                    FileSystemItem directoryItem = new(this, directory, true);
+                    if (searchPredicate is null || searchPredicate(ref directoryItem))
+                    {
+                        yield return directoryItem;
+                    }
                 }
             }
         }
     }
 
-    private IEnumerable<UPath> SearchPaths(UPath path, string searchPattern, SearchOption searchOption, SearchTarget searchTarget)
+    private static IEnumerable<UPath> EnumerateAncestorDirectories(UPath filePath)
     {
-        SearchPattern search = SearchPattern.Parse(ref path, ref searchPattern);
-        SortedSet<UPath> entries = new(UPath.DefaultComparerIgnoreCase);
-
-        foreach (UPath resourceName in Paths)
+        UPath directory = filePath.GetDirectory();
+        while (!directory.IsNull && !directory.IsEmpty && directory != UPath.Root)
         {
-            if (resourceName.IsInDirectory(path, searchOption == SearchOption.AllDirectories) && (searchTarget == SearchTarget.Both || searchTarget == SearchTarget.File) && search.Match(resourceName))
-            {
-                entries.Add(resourceName);
-            }
-
-            UPath resourceDirectory = resourceName.GetDirectory();
-            if (resourceDirectory.IsInDirectory(path, searchOption == SearchOption.AllDirectories) && (searchTarget == SearchTarget.Both || searchTarget == SearchTarget.Directory) && search.Match(resourceDirectory))
-            {
-                entries.Add(resourceDirectory);
-            }
+            yield return directory;
+            directory = directory.GetDirectory();
         }
-
-        return entries;
     }
 }
