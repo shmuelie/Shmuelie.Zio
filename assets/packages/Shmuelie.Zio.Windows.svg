@@ -1,7 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" height="256" width="256" viewBox="0 0 256 256">
-  <g>
-    <path id="path1" transform="rotate(0,128,128) translate(7.62939453125E-06,0) scale(8,8)  " fill="#0078D6" d="M2,24L29.999007,24C31.098998,24,31.999999,24.901001,31.999999,25.998993L31.999999,30C31.999999,31.100006,31.098998,32,29.999007,32L2,32C0.89999391,32,-1.8953045E-07,31.100006,5.6843419E-14,30L5.6843419E-14,25.998993C-1.8953045E-07,24.901001,0.89999391,24,2,24z M2,12L29.999007,12C31.098998,12,31.999999,12.901001,31.999999,14L31.999999,18C31.999999,19.100006,31.098998,20,29.999007,20L2,20C0.89999391,20,-1.8953045E-07,19.100006,5.6843419E-14,18L5.6843419E-14,14C-1.8953045E-07,12.901001,0.89999391,12,2,12z M2,0L29.999007,0C31.098998,0,31.999999,0.90100098,31.999999,2L31.999999,6C31.999999,7.098999,31.098998,8,29.999007,8L2,8C0.89999391,8,-1.8953045E-07,7.098999,5.6843419E-14,6L5.6843419E-14,2C-1.8953045E-07,0.90100098,0.89999391,0,2,0z" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="plate" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#178A4C" />
+      <stop offset="100%" stop-color="#0A4A47" />
+    </linearGradient>
+    <linearGradient id="badge" x1="66" y1="64" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#plate)" />
+  <rect x="9" y="9" width="110" height="110" rx="25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" />
+  <rect x="26" y="30" width="60" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.96" />
+  <rect x="26" y="49" width="44" height="10" rx="5" fill="#D1FAE5" fill-opacity="0.92" />
+  <rect x="26" y="68" width="28" height="10" rx="5" fill="#A7F3D0" fill-opacity="0.88" />
+  <circle cx="90" cy="90" r="28" fill="url(#badge)" stroke="#0A4A47" stroke-width="5" />
+  <rect x="78" y="78" width="10" height="10" rx="1.5" fill="#FFFFFF" />
+  <rect x="92" y="78" width="10" height="10" rx="1.5" fill="#FFFFFF" />
+  <rect x="78" y="92" width="10" height="10" rx="1.5" fill="#FFFFFF" />
+  <rect x="92" y="92" width="10" height="10" rx="1.5" fill="#FFFFFF" />
 </svg>
 

@@ -51,7 +51,9 @@
         "src": "../assets",
         "files": [
           "logo.svg",
-          "favicon.svg"
+          "favicon.ico",
+          "favicon.svg",
+          "social-preview.png"
         ],
         "dest": "images"
       }
@@ -66,8 +68,11 @@
       "_appName": "Shmuelie.Zio",
       "_appTitle": "Shmuelie.Zio",
       "_description": "Trim-safe, NativeAOT-compatible .NET 10 extensions, custom IFileSystem implementations, and FileSystemGlobbing integration for Zio.",
+      "_siteBaseUrl": "https://shmuelie.github.io/Shmuelie.Zio/",
+      "_ogImage": "https://shmuelie.github.io/Shmuelie.Zio/images/social-preview.png",
+      "_ogImageAlt": "Shmuelie.Zio — NativeAOT .NET 10 Extensions and Virtual FileSystems for Zio",
       "_appLogoPath": "images/logo.svg",
-      "_appFaviconPath": "images/favicon.svg",
+      "_appFaviconPath": "images/favicon.ico",
       "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/Shmuelie.Zio\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
       "_enableSearch": true,
       "_enableNewTab": true,
