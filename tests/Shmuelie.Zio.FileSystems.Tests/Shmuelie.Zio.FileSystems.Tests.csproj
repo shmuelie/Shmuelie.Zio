@@ -5,9 +5,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="TestArchive.zip">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <EmbeddedResource Include="Resources\sample.txt" LogicalName="sample.txt" />
+    <EmbeddedResource Include="Resources\nested.txt" LogicalName="nested/dir/file.txt" />
   </ItemGroup>
 
 </Project>

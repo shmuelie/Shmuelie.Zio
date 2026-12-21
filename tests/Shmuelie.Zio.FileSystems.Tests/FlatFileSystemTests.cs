@@ -69,4 +69,55 @@ public sealed class FlatFileSystemTests
         using TestFlatFS fs = new(Paths);
         Assert.Equal(expectedCount, fs.EnumeratePaths(testPath, searchPattern, searchOption, searchTarget).Count());
     }
+
+    [Fact]
+    public void DeeplyNestedPathsExposeIntermediateAncestorDirectories()
+    {
+        using TestFlatFS fs = new(["/a/b/c.txt"]);
+
+        Assert.True(fs.DirectoryExists("/a"));
+        Assert.True(fs.DirectoryExists("/a/b"));
+        Assert.True(fs.FileExists("/a/b/c.txt"));
+        Assert.Equal([new UPath("/a")], fs.EnumerateDirectories(UPath.Root).ToArray());
+        Assert.Equal([new UPath("/a"), new UPath("/a/b")], fs.EnumerateDirectories(UPath.Root, "*", SearchOption.AllDirectories).ToArray());
+    }
+
+    [Fact]
+    public void FileAndDirectoryExistsDoNotTreatNamesAsWildcards()
+    {
+        using TestFlatFS fs = new(Paths);
+
+        Assert.False(fs.FileExists("/a/*.txt"));
+        Assert.False(fs.FileExists("/*.txt"));
+        Assert.False(fs.FileExists(UPath.Root));
+        Assert.False(fs.DirectoryExists("/a*"));
+        Assert.False(fs.DirectoryExists("/*"));
+    }
+
+    [Fact]
+    public void EnumerateItemsWithNullPredicateReturnsBothFilesAndDirectories()
+    {
+        using TestFlatFS fs = new(["/a/b/c.txt", "/root.txt"]);
+
+        FileSystemItem[] topItems = fs.EnumerateItems(UPath.Root, SearchOption.TopDirectoryOnly).ToArray();
+        Assert.Contains(topItems, item => !item.IsDirectory && item.AbsolutePath == "/root.txt");
+        Assert.Contains(topItems, item => item.IsDirectory && item.AbsolutePath == "/a");
+        Assert.Equal(2, topItems.Length);
+
+        FileSystemItem[] allItems = fs.EnumerateItems(UPath.Root, SearchOption.AllDirectories).ToArray();
+        Assert.Contains(allItems, item => !item.IsDirectory && item.AbsolutePath == "/root.txt");
+        Assert.Contains(allItems, item => !item.IsDirectory && item.AbsolutePath == "/a/b/c.txt");
+        Assert.Contains(allItems, item => item.IsDirectory && item.AbsolutePath == "/a");
+        Assert.Contains(allItems, item => item.IsDirectory && item.AbsolutePath == "/a/b");
+        Assert.Equal(4, allItems.Length);
+    }
+
+    [Fact]
+    public void EnumerateMissingDirectoryThrowsDirectoryNotFoundException()
+    {
+        using TestFlatFS fs = new(Paths);
+
+        Assert.Throws<DirectoryNotFoundException>(() => fs.EnumeratePaths("/missing", "*", SearchOption.TopDirectoryOnly, SearchTarget.Both));
+        Assert.Throws<DirectoryNotFoundException>(() => fs.EnumerateItems("/missing", SearchOption.TopDirectoryOnly));
+    }
 }

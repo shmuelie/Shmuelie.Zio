@@ -7,14 +7,13 @@ namespace Shmuelie.Zio.FileSystems;
 ///     Present an assembly's resources as a file system.
 /// </summary>
 /// <remarks><para>Exposes Managed Resources only.</para></remarks>
-/// <seealso cref="FlatFileSystem" />
+/// <seealso cref="ReadOnlyFlatFileSystem" />
 [CLSCompliant(false)]
-public class AssemblyFileSystem : FlatFileSystem
+public class AssemblyFileSystem : ReadOnlyFlatFileSystem
 {
-    /// <summary>
-    ///     The assembly to access resources of.
-    /// </summary>
     private readonly Assembly assembly;
+    private readonly Dictionary<string, string> resources;
+    private readonly UPath[] paths;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="AssemblyFileSystem"/> class.
@@ -23,88 +22,34 @@ public class AssemblyFileSystem : FlatFileSystem
     /// <exception cref="ArgumentNullException"><paramref name="assembly"/> is <see langword="null" />.</exception>
     public AssemblyFileSystem(Assembly assembly)
     {
-        this.assembly = assembly ?? throw new ArgumentNullException(nameof(assembly));
+        ArgumentNullException.ThrowIfNull(assembly);
+
+        this.assembly = assembly;
         Name = assembly.FullName;
-    }
-
-    private static IOException FileSystemIsReadOnly() => new("This filesystem is read-only");
-
-    /// <inheritdoc />
-    protected override void CreateDirectoryImpl(UPath path) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void MoveDirectoryImpl(UPath srcPath, UPath destPath) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void DeleteDirectoryImpl(UPath path, bool isRecursive) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void CopyFileImpl(UPath srcPath, UPath destPath, bool overwrite) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void ReplaceFileImpl(UPath srcPath, UPath destPath, UPath destBackupPath, bool ignoreMetadataErrors) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void MoveFileImpl(UPath srcPath, UPath destPath) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void DeleteFileImpl(UPath path) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void SetAttributesImpl(UPath path, FileAttributes attributes) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void SetCreationTimeImpl(UPath path, DateTime time) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void SetLastAccessTimeImpl(UPath path, DateTime time) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override void SetLastWriteTimeImpl(UPath path, DateTime time) => throw FileSystemIsReadOnly();
-
-    /// <inheritdoc />
-    protected override bool CanWatchImpl(UPath path) => false;
-
-    /// <inheritdoc />
-    protected override IFileSystemWatcher WatchImpl(UPath path) => throw new NotSupportedException();
-
-    /// <inheritdoc />
-    protected override FileAttributes GetAttributesImpl(UPath path)
-    {
-        if (FileExists(path))
+        string[] resourceNames = assembly.GetManifestResourceNames();
+        resources = new Dictionary<string, string>(resourceNames.Length, StringComparer.OrdinalIgnoreCase);
+        List<UPath> resourcePaths = new(resourceNames.Length);
+        foreach (string resourceName in resourceNames)
         {
-            return FileAttributes.ReadOnly;
+            UPath resourcePath = UPath.Root / resourceName;
+            if (resources.TryAdd(resourcePath.FullName, resourceName))
+            {
+                resourcePaths.Add(resourcePath);
+            }
         }
 
-        if (DirectoryExists(path))
-        {
-            return FileAttributes.Directory | FileAttributes.ReadOnly;
-        }
-
-        throw FileSystemExceptionHelper.NewDirectoryNotFoundException(path);
+        paths = [.. resourcePaths];
     }
 
     /// <inheritdoc />
-    protected override DateTime GetCreationTimeImpl(UPath path) => DefaultFileTime;
+    protected override IEnumerable<UPath> Paths => paths;
 
     /// <inheritdoc />
     protected override long GetFileLengthImpl(UPath path)
     {
-        if (!FileExists(path))
-        {
-            throw FileSystemExceptionHelper.NewFileNotFoundException(path);
-        }
-
-        using Stream strm = assembly.GetManifestResourceStream(path.ToRelative().FullName)
-            ?? throw FileSystemExceptionHelper.NewFileNotFoundException(path);
-        return strm.Length;
+        using Stream stream = OpenFile(path, FileMode.Open, FileAccess.Read);
+        return stream.Length;
     }
-
-    /// <inheritdoc />
-    protected override DateTime GetLastAccessTimeImpl(UPath path) => DefaultFileTime;
-
-    /// <inheritdoc />
-    protected override DateTime GetLastWriteTimeImpl(UPath path) => DefaultFileTime;
 
     /// <inheritdoc />
     protected override Stream OpenFileImpl(UPath path, FileMode mode, FileAccess access, FileShare share)
@@ -114,21 +59,28 @@ public class AssemblyFileSystem : FlatFileSystem
             throw FileSystemIsReadOnly();
         }
 
-        if (!FileExists(path))
+        if (!resources.TryGetValue(path.FullName, out string? resourceName))
         {
             throw FileSystemExceptionHelper.NewFileNotFoundException(path);
         }
 
-        return assembly.GetManifestResourceStream(path.ToRelative().FullName)
+        return assembly.GetManifestResourceStream(resourceName)
             ?? throw FileSystemExceptionHelper.NewFileNotFoundException(path);
     }
 
     /// <inheritdoc />
-    protected override UPath ConvertPathFromInternalImpl(string innerPath) => innerPath;
+    protected override UPath ConvertPathFromInternalImpl(string innerPath)
+    {
+        ArgumentNullException.ThrowIfNull(innerPath);
+        return UPath.Root / innerPath;
+    }
 
     /// <inheritdoc />
-    protected override string ConvertPathToInternalImpl(UPath path) => path.FullName;
-
-    /// <inheritdoc />
-    protected override IEnumerable<UPath> Paths => assembly.GetManifestResourceNames().Select(n => new UPath(n));
+    protected override string ConvertPathToInternalImpl(UPath path)
+    {
+        path.AssertAbsolute();
+        return resources.TryGetValue(path.FullName, out string? resourceName)
+            ? resourceName
+            : path.ToRelative().FullName;
+    }
 }
