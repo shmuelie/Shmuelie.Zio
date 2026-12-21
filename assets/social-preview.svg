@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#062420" />
+      <stop offset="55%" stop-color="#0B433B" />
+      <stop offset="100%" stop-color="#147551" />
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1EA854" />
+      <stop offset="100%" stop-color="#0B5D56" />
+    </linearGradient>
+    <linearGradient id="accent" x1="134" y1="134" x2="258" y2="258" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+
+  <!-- Subtle architectural border -->
+  <rect x="28" y="28" width="1144" height="574" rx="28" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Left brand emblem (Shmuelie.Zio layered filesystem motif) -->
+  <g transform="translate(86, 165)">
+    <rect x="0" y="0" width="260" height="260" rx="56" fill="url(#plate)" />
+    <rect x="2" y="2" width="256" height="256" rx="54" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="4" />
+    <rect x="44" y="54" width="144" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.96" />
+    <rect x="44" y="98" width="106" height="24" rx="12" fill="#D1FAE5" fill-opacity="0.92" />
+    <rect x="44" y="142" width="72" height="24" rx="12" fill="#A7F3D0" fill-opacity="0.88" />
+    <circle cx="196" cy="196" r="62" fill="url(#accent)" stroke="#0B5D56" stroke-width="11" />
+    <path d="M196 164 L228 182 L196 200 L164 182 Z" fill="#FFFFFF" />
+    <path d="M164 202 L196 220 L228 202" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Right typography -->
+  <text x="410" y="232" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5">Shmuelie.Zio</text>
+  <text x="410" y="298" fill="#ECFDF5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">NativeAOT .NET 10 Extensions &amp;</text>
+  <text x="410" y="340" fill="#A7F3D0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">Virtual FileSystems for Zio</text>
+
+  <!-- Feature pills -->
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">
+    <rect x="410" y="388" width="236" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="528" y="417" text-anchor="middle" fill="#ECFDF5">Custom FileSystems</text>
+
+    <rect x="662" y="388" width="194" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="759" y="417" text-anchor="middle" fill="#ECFDF5">Glob Matching</text>
+
+    <rect x="872" y="388" width="204" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="974" y="417" text-anchor="middle" fill="#ECFDF5">Windows Win32</text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="410" y="518" fill="#6EE7B7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">shmuelie.github.io/Shmuelie.Zio</text>
+</svg>

@@ -49,6 +49,9 @@ jobs:
               'docs/_site/CHANGELOG.html',
               'docs/_site/public/main.css',
               'docs/_site/images/logo.svg',
+              'docs/_site/images/favicon.ico',
+              'docs/_site/images/favicon.svg',
+              'docs/_site/images/social-preview.png',
               'docs/_site/api/Shmuelie.Zio.FileSystems.html',
               'docs/_site/api/Shmuelie.Zio.Glob.html',
               'docs/_site/api/Shmuelie.Zio.Windows.html'
@@ -58,10 +61,23 @@ jobs:
               }
           }
           $indexHtml = Get-Content -LiteralPath 'docs/_site/index.html' -Raw
-          if (-not $indexHtml.Contains('images/logo.svg')) {
-              throw 'Expected navbar logo reference in docs/_site/index.html.'
+          foreach ($needle in @(
+              'images/logo.svg',
+              'images/favicon.ico',
+              'images/favicon.svg',
+              'property="og:title"',
+              'property="og:description"',
+              'property="og:type" content="website"',
+              'property="og:url" content="https://shmuelie.github.io/Shmuelie.Zio/index.html"',
+              'property="og:image" content="https://shmuelie.github.io/Shmuelie.Zio/images/social-preview.png"',
+              'name="twitter:card" content="summary_large_image"',
+              'name="twitter:image" content="https://shmuelie.github.io/Shmuelie.Zio/images/social-preview.png"'
+          )) {
+              if (-not $indexHtml.Contains($needle)) {
+                  throw "Missing expected asset or social metadata in docs/_site/index.html: $needle"
+              }
           }
-          Write-Host 'Verified DocFX output HTML, API reference pages, CSS, and SVG logo.'
+          Write-Host 'Verified DocFX output HTML, API reference pages, CSS, SVG logo, favicons, and social preview metadata.'
 
       - name: Setup GitHub Pages
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
