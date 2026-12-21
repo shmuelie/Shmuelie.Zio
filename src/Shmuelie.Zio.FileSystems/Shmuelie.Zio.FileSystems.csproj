@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Additional implementations of IFileSystem for Zio.</Description>
+  </PropertyGroup>
+
+</Project>

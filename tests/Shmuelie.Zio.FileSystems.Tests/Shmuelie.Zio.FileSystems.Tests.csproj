@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Zio.FileSystems\Shmuelie.Zio.FileSystems.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="TestArchive.zip">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

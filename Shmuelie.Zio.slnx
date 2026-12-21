@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shmuelie.Zio.FileSystems/Shmuelie.Zio.FileSystems.csproj" />
+    <Project Path="src/Shmuelie.Zio.Glob/Shmuelie.Zio.Glob.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shmuelie.Zio.FileSystems.Tests/Shmuelie.Zio.FileSystems.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Zio.Glob.Tests/Shmuelie.Zio.Glob.Tests.csproj" />
+  </Folder>
+</Solution>
