@@ -130,6 +130,12 @@ public sealed class MatcherTests
         Assert.Throws<ArgumentException>(() => matcher.AddExclude(UPath.Empty));
         Assert.Throws<ArgumentNullException>(() => matcher.AddIncludePatterns((IEnumerable<UPath>)null!));
         Assert.Throws<ArgumentNullException>(() => matcher.AddExcludePatterns((IEnumerable<UPath>)null!));
+        Assert.Throws<ArgumentNullException>(() => matcher.AddIncludePatterns([default]));
+        Assert.Throws<ArgumentException>(() => matcher.AddExcludePatterns([UPath.Empty]));
+
+        DirectoryInfo root = new(fileSystem.GetDirectoryEntry(UPath.Root));
+        Assert.Throws<ArgumentNullException>(() => root.GetDirectory(null!));
+        Assert.Throws<ArgumentNullException>(() => root.GetFile(null!));
     }
 
     private static MemoryFileSystem CreateSampleFileSystem()

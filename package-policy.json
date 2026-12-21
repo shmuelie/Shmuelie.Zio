@@ -1,0 +1,58 @@
+[
+  {
+    "packageId": "Shmuelie.Zio.FileSystems",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Zio",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Zio.FileSystems"],
+        "dependencies": [
+          { "id": "Zio", "version": "0.25.0", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Zio.Glob",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Zio",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Zio.Glob"],
+        "dependencies": [
+          { "id": "Microsoft.Extensions.FileSystemGlobbing", "version": "10.0.2", "include": "", "exclude": "Build,Analyzers" },
+          { "id": "Zio", "version": "0.25.0", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Zio.Windows",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Zio",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Zio.Windows"],
+        "dependencies": [
+          { "id": "Shmuelie.Zio.FileSystems", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" },
+          { "id": "Zio", "version": "0.25.0", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  }
+]

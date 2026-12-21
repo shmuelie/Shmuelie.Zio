@@ -120,4 +120,19 @@ public sealed class FlatFileSystemTests
         Assert.Throws<DirectoryNotFoundException>(() => fs.EnumeratePaths("/missing", "*", SearchOption.TopDirectoryOnly, SearchTarget.Both));
         Assert.Throws<DirectoryNotFoundException>(() => fs.EnumerateItems("/missing", SearchOption.TopDirectoryOnly));
     }
+
+    [Fact]
+    public void EnumeratePathsSupportsSearchTargetsPrefixPatternsAndCaseInsensitivity()
+    {
+        using TestFlatFS fs = new(["/a.txt", "/a/b.txt", "/a/c.text"]);
+
+        Assert.Equal([new UPath("/a")], fs.EnumeratePaths(UPath.Root, "*", SearchOption.TopDirectoryOnly, SearchTarget.Directory).ToArray());
+        Assert.Equal([new UPath("/a"), new UPath("/a.txt")], fs.EnumeratePaths(UPath.Root, "*", SearchOption.TopDirectoryOnly, SearchTarget.Both).ToArray());
+        Assert.Equal([new UPath("/a/b.txt")], fs.EnumeratePaths(UPath.Root, "a/*.txt", SearchOption.TopDirectoryOnly, SearchTarget.File).ToArray());
+        Assert.Equal([new UPath("/a/b.txt")], fs.EnumeratePaths("/A", "*.txt", SearchOption.TopDirectoryOnly, SearchTarget.File).ToArray());
+        Assert.Throws<ArgumentNullException>(() => fs.EnumeratePaths(UPath.Root, null!, SearchOption.TopDirectoryOnly, SearchTarget.Both));
+        Assert.Throws<NotSupportedException>(() => fs.CreateSymbolicLink("/link", "/a.txt"));
+        Assert.False(fs.TryResolveLinkTarget("/a.txt", out UPath resolved));
+        Assert.True(resolved.IsNull);
+    }
 }

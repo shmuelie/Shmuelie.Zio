@@ -1,0 +1,3 @@
+#nullable enable
+Shmuelie.Zio.Windows.ResourceFileSystem
+Shmuelie.Zio.Windows.ResourceFileSystem.ResourceFileSystem(string! path) -> void
