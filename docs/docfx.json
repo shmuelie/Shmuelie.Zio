@@ -33,8 +33,8 @@
       },
       {
         "files": [
-          "articles/**.md",
-          "articles/**/toc.yml",
+          "guides/**.md",
+          "guides/**/toc.yml",
           "toc.yml",
           "index.md"
         ]
@@ -51,13 +51,24 @@
         "src": "../assets",
         "files": [
           "logo.svg",
-          "favicon.ico",
           "favicon.svg",
+          "favicon.ico",
+          "apple-touch-icon.png",
           "social-preview.png"
         ],
         "dest": "images"
+      },
+      {
+        "files": [
+          "robots.txt"
+        ]
       }
     ],
+    "sitemap": {
+      "baseUrl": "https://shmuelie.github.io/Shmuelie.Zio/",
+      "priority": 0.5,
+      "changefreq": "weekly"
+    },
     "output": "_site",
     "template": [
       "default",
@@ -67,13 +78,13 @@
     "globalMetadata": {
       "_appName": "Shmuelie.Zio",
       "_appTitle": "Shmuelie.Zio",
-      "_description": "Trim-safe, NativeAOT-compatible .NET 10 extensions, custom IFileSystem implementations, and FileSystemGlobbing integration for Zio.",
-      "_siteBaseUrl": "https://shmuelie.github.io/Shmuelie.Zio/",
-      "_ogImage": "https://shmuelie.github.io/Shmuelie.Zio/images/social-preview.png",
-      "_ogImageAlt": "Shmuelie.Zio — NativeAOT .NET 10 Extensions and Virtual FileSystems for Zio",
       "_appLogoPath": "images/logo.svg",
       "_appFaviconPath": "images/favicon.ico",
-      "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/Shmuelie.Zio\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+      "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/Shmuelie.Zio\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://www.nuget.org/profiles/shmuelie\" target=\"_blank\" rel=\"noopener noreferrer\">NuGet</a>",
+      "_siteBaseUrl": "https://shmuelie.github.io/Shmuelie.Zio/",
+      "_defaultDescription": "Trim-safe, NativeAOT-compatible .NET 10 extensions, custom IFileSystem implementations, and FileSystemGlobbing integration for Zio.",
+      "_socialImagePath": "images/social-preview.png",
+      "_socialImageAlt": "Shmuelie.Zio — NativeAOT .NET 10 Extensions and Virtual FileSystems for Zio",
       "_enableSearch": true,
       "_enableNewTab": true,
       "_disableContribution": false,

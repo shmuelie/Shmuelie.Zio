@@ -1,3 +1,8 @@
+---
+title: Getting Started
+description: Install Shmuelie.Zio .NET 10 packages and choose between FileSystems, Glob, and Windows libraries.
+---
+
 # Getting Started
 
 All `Shmuelie.Zio` packages target `.NET 10`, enable nullable reference types, and are marked `IsAotCompatible=true` for trimming and NativeAOT deployments.

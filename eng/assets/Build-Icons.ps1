@@ -195,6 +195,7 @@ try {
     $logoSvg = Join-Path $assetsDir 'logo.svg'
     if (Test-Path -LiteralPath $logoSvg) {
         $jobs.Add(@{ Id = 'logo'; InputSvg = $logoSvg; OutputPng = (Join-Path $assetsDir 'logo.png'); Size = 128 })
+        $jobs.Add(@{ Id = 'apple_touch_icon'; InputSvg = $logoSvg; OutputPng = (Join-Path $assetsDir 'apple-touch-icon.png'); Size = 180 })
     }
 
     $socialSvg = Join-Path $assetsDir 'social-preview.svg'

@@ -13,6 +13,7 @@ All icons in `Shmuelie.Zio` use **SVG as the master source format** and follow a
 | `assets/logo.png` | `128×128` rasterized website logo fallback. |
 | `assets/favicon.svg` | Simplified high-contrast favicon optimized for `16×16` clarity. |
 | `assets/favicon.ico` | Multi-size ICO container (`16×16`, `32×32`, `48×48`) for browsers (`_appFaviconPath`). |
+| `assets/apple-touch-icon.png` | Generated `180×180` PNG served at `images/apple-touch-icon.png` for iOS home-screen bookmarks. |
 | `assets/social-preview.svg` | Master SVG source for the `1200×630` Open Graph / Twitter Card social preview image. |
 | `assets/social-preview.png` | Generated `1200×630` PNG served at `images/social-preview.png` on the DocFX site. |
 | `assets/packages/<PackageId>.svg` | Master SVG source for each NuGet package icon. |
@@ -34,4 +35,4 @@ Run the rasterization script from the repository root after editing any SVG:
 ./eng/assets/Build-Icons.ps1
 ```
 
-The script automatically discovers `resvg`, `rsvg-convert`, `inkscape`, ImageMagick (`magick`), or headless Microsoft Edge / Chrome to render exact transparent `128×128` PNGs for `assets/logo.svg` and every `assets/packages/*.svg`, a `1200×630` `assets/social-preview.png`, and a multi-size (`16`, `32`, `48`) `assets/favicon.ico` from `assets/favicon.svg`.
+The script automatically discovers `resvg`, `rsvg-convert`, `inkscape`, ImageMagick (`magick`), or headless Microsoft Edge / Chrome to render exact transparent `128×128` PNGs for `assets/logo.svg` and every `assets/packages/*.svg`, a `180×180` `assets/apple-touch-icon.png`, a `1200×630` `assets/social-preview.png`, and a multi-size (`16`, `32`, `48`) `assets/favicon.ico` from `assets/favicon.svg`.

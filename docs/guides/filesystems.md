@@ -1,3 +1,8 @@
+---
+title: File Systems
+description: Use FlatFileSystem, ReadOnlyFlatFileSystem, AssemblyFileSystem, and asynchronous zip archive helpers in Shmuelie.Zio.FileSystems.
+---
+
 # File Systems
 
 `Shmuelie.Zio.FileSystems` provides reusable base classes for list-backed virtual file systems, an embedded-resource `IFileSystem`, and asynchronous zip archive helpers.

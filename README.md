@@ -1,7 +1,7 @@
 # Shmuelie.Zio
 
 [![CI](https://github.com/shmuelie/Shmuelie.Zio/actions/workflows/ci.yml/badge.svg)](https://github.com/shmuelie/Shmuelie.Zio/actions/workflows/ci.yml)
-[![Docs](https://github.com/shmuelie/Shmuelie.Zio/actions/workflows/docs.yml/badge.svg)](https://shmuelie.github.io/Shmuelie.Zio/)
+[![Docs](https://github.com/shmuelie/Shmuelie.Zio/actions/workflows/pages.yml/badge.svg)](https://shmuelie.github.io/Shmuelie.Zio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Trim-safe, NativeAOT-compatible .NET 10 extensions, custom `IFileSystem` implementations, and [Microsoft.Extensions.FileSystemGlobbing][FileSystemGlobbing] integration for [Zio][Zio].

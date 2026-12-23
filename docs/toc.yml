@@ -1,10 +1,8 @@
 - name: Home
   href: index.md
 - name: Guides
-  href: articles/
+  href: guides/
 - name: API Reference
   href: api/
 - name: Changelog
   href: ../CHANGELOG.md
-- name: GitHub
-  href: https://github.com/shmuelie/Shmuelie.Zio
