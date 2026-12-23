@@ -1,3 +1,8 @@
+---
+title: Windows Resources
+description: Inspect and stream unmanaged Win32 PE resources from Windows binaries as a read-only Zio IFileSystem with Shmuelie.Zio.Windows.
+---
+
 # Windows Resources
 
 `Shmuelie.Zio.Windows` provides Windows-specific `IFileSystem` implementations backed by trim-safe, NativeAOT-compatible CsWin32 interop (`allowMarshaling: false` and `[UnmanagedCallersOnly]` callbacks).

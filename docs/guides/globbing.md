@@ -1,3 +1,8 @@
+---
+title: Globbing
+description: Evaluate Microsoft.Extensions.FileSystemGlobbing patterns against any Zio IFileSystem with Shmuelie.Zio.Glob.
+---
+
 # Globbing
 
 `Shmuelie.Zio.Glob` bridges [Microsoft.Extensions.FileSystemGlobbing](https://www.nuget.org/packages/Microsoft.Extensions.FileSystemGlobbing) with any Zio `IFileSystem`.
